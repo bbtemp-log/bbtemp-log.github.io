@@ -85,13 +85,55 @@ details li::before{content:"";position:absolute;left:0;top:12px;width:4px;height
 .st input{text-align:center;font-size:16px;height:44px;width:100%}
 .st output{display:flex;align-items:center;justify-content:center;color:var(--acc)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.sh .acts{display:flex;align-items:center}
+.sh .pen{color:var(--acc)}
+.ro .f button,.ro .f input,.ro .f textarea{pointer-events:none}
+.ro .sg button:not(.on),.ro .ch button:not(.on),.ro .mk button:not(.on){opacity:.35}
+.ro .tp button{visibility:hidden}
+.ro .padd,.ro .pdel{display:none}
+.ro .f .pt{pointer-events:auto}
+.vtag{display:inline-block;font-size:12px;color:var(--sub);border:1px solid var(--rule2);padding:0 4px;margin-left:8px;vertical-align:2px;font-weight:400}
+.lt{display:grid;grid-template-columns:96px minmax(0,1fr);height:44px;border:1px solid var(--rule2);border-top:0}
+.lt label{display:flex;align-items:center;padding:0 12px;font-size:14px;color:var(--sub);border-right:1px solid var(--rule2)}
+.lt input{font-size:16px;padding:0 12px;width:100%;height:100%}
+.ps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.pt{position:relative;aspect-ratio:3/4;background:#0e1013;border:1px solid var(--rule2);overflow:hidden;padding:0}
+.pt img{width:100%;height:100%;object-fit:cover;display:block}
+.pt small{position:absolute;left:0;right:0;bottom:0;font-size:12px;background:rgba(0,0,0,.6);text-align:center;line-height:18px}
+.pdel{position:absolute;right:0;top:0;width:28px;height:28px;background:rgba(0,0,0,.65);color:#fff;font-size:14px}
+.padd{aspect-ratio:3/4;border:1px dashed var(--rule2);color:var(--acc);font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.padd b{font-size:20px;line-height:1}
+.prow{display:flex;justify-content:space-between;align-items:center;height:44px;width:100%;border:1px solid var(--rule2);padding:0 12px;margin-top:12px;font-size:14px}
+.prow span{color:var(--sub);font-size:12px}
+#gal{position:fixed;inset:0;background:#0b0d10;z-index:40;display:none;flex-direction:column;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+#gal .gh{display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 4px 0 8px;border-bottom:1px solid var(--rule);flex:none}
+#gal .gh .mn h1{font-size:16px}
+#gal .gh .x{width:44px;height:44px;font-size:20px;color:var(--sub)}
+#gal .gs{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;min-height:0}
+#gal .gs::-webkit-scrollbar{display:none}
+#gal .sl{flex:0 0 100%;min-width:0;scroll-snap-align:center;display:flex;flex-direction:column;padding:12px 16px 0}
+#gal .sl .im{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#000}
+#gal .sl img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+#gal .cap{padding:8px 0 0;font-size:14px;display:flex;justify-content:space-between;gap:8px}
+#gal .cap b{font-size:16px}
+#gal .cap span{color:var(--sub);font-size:12px;text-align:right}
+#gal .gn{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;height:56px;flex:none;padding:0 4px}
+#gal .gn button.ar{height:44px;font-size:24px;color:var(--sub)}
+#gal .gn .cnt{text-align:center;font-size:12px;color:var(--sub)}
+#gal .gt{display:flex;gap:4px;overflow-x:auto;padding:0 16px 12px;flex:none;scrollbar-width:none}
+#gal .gt::-webkit-scrollbar{display:none}
+#gal .gt button{flex:0 0 48px;height:64px;border:1px solid var(--rule2);padding:0;position:relative;overflow:hidden}
+#gal .gt button.on{outline:2px solid var(--acc);outline-offset:-2px}
+#gal .gt img{width:100%;height:100%;object-fit:cover;display:block}
+#gal .gt small{position:absolute;left:0;right:0;bottom:0;font-size:10px;background:rgba(0,0,0,.6);line-height:14px;text-align:center}
+#gal .empty{flex:1;display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:14px}
 .bt{height:44px;border:1px solid var(--rule2);font-weight:700}
 .bt.p{background:var(--acc);color:var(--bg);border-color:var(--acc)}
 #mask{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:9}
 #sheet{position:fixed;left:0;right:0;bottom:0;max-height:88vh;overflow-y:auto;overflow-x:hidden;background:var(--bg);border-top:1px solid var(--rule2);z-index:10;display:none}
 #sheet .w{max-width:480px;margin:0 auto;padding:0 16px 16px}
 @supports(height:1dvh){#sheet{max-height:88dvh}}
-#sheet .w>.two:last-child{position:sticky;bottom:0;background:var(--bg);margin-top:12px;padding:12px 0 calc(20px + env(safe-area-inset-bottom));border-top:1px solid var(--rule)}
+#sheet .two:last-child{position:sticky;bottom:0;background:var(--bg);margin-top:12px;padding:12px 0 calc(20px + env(safe-area-inset-bottom));border-top:1px solid var(--rule)}
 .sh{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule);position:sticky;top:0;background:var(--bg);z-index:1}
 .sh b{font-size:16px}.sh small{display:block;font-size:12px;color:var(--sub)}
 .sh button{width:44px;height:44px;font-size:20px;color:var(--sub);margin-right:-12px}
@@ -148,7 +190,8 @@ textarea{width:100%;min-height:72px;border:1px solid var(--rule2);padding:8px;fo
   </div>
   <div class="sec" style="border-bottom:0">
     <div class="cal" id="cal"></div>
-    <div class="hint">紅圈＝經期｜方框＝排卵日｜虛線＝預測｜底色條＝階段</div>
+    <div class="hint">紅圈＝經期｜方框＝排卵日｜虛線＝預測｜底色條＝階段｜相機＝有試紙照片</div>
+    <button class="prow" id="gopen">試紙照片 <span id="gcount"></span></button>
   </div>
   <div class="sec">
     <div class="lb"><span>今日提醒</span></div>
@@ -182,12 +225,14 @@ textarea{width:100%;min-height:72px;border:1px solid var(--rule2);padding:8px;fo
     <div class="st"><label>平均週期</label><output id="sa"></output></div>
     <div class="two"><button class="bt" id="ex">匯出備份</button><button class="bt" id="im">匯入舊紀錄</button></div>
   </div>
-  <div class="foot">版本 2026112702｜資料存在雲端，兩人手機即時同步；沒有網路時也能記錄，連線後自動上傳。推算僅供參考，不能取代醫療判斷。</div>
+  <div class="foot">版本 2026122101｜資料存在雲端，兩人手機即時同步；沒有網路時也能記錄，連線後自動上傳。推算僅供參考，不能取代醫療判斷。</div>
   <div class="who"><span id="me"></span><button id="lgout">登出</button></div>
 </div>
 <div id="mask"></div>
 <div id="sheet"><div class="w" id="sw"></div></div>
 <div id="toast"></div>
+<div id="gal"></div>
+<input type="file" id="pfile" accept="image/*" multiple hidden>
 <script>
 {
 const KEY='bbt_v1';
@@ -199,12 +244,12 @@ const ALLOW=["yyls2023168@gmail.com"];
 firebase.initializeApp(FB);
 const auth=firebase.auth(),db=firebase.firestore();
 try{db.enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch(e){}
-const DAYS=db.collection('bbt_days'),META=db.collection('bbt_meta').doc('settings');
+const DAYS=db.collection('bbt_days'),META=db.collection('bbt_meta').doc('settings'),PHOTOS=db.collection('bbt_meta');
 let unsub=[],uid='';
 const saveDay=(k,o)=>{const p=o?DAYS.doc(k).set(Object.assign({},o,{by:uid,at:firebase.firestore.FieldValue.serverTimestamp()})):DAYS.doc(k).delete();
   if(o)S.days[k]=o;else delete S.days[k];p.catch(e=>toast('儲存失敗：'+(e.code||'請檢查網路')));return true};
 const saveSet=()=>{META.set(S.set,{merge:true}).catch(()=>toast('設定儲存失敗'))};
-const clean=o=>{const r={};['t','p','o','l','flow','cm','lh','note','dis'].forEach(k=>{if(o[k]!=null)r[k]=o[k]});return r};
+const clean=o=>{const r={};['t','p','o','l','flow','cm','lh','note','dis','lt','ph'].forEach(k=>{if(o[k]!=null)r[k]=o[k]});return r};
 const $=id=>document.getElementById(id);
 const pad=n=>String(n).padStart(2,'0');
 const dn=(y,m,d)=>Math.round(Date.UTC(y,m,d)/864e5);
@@ -224,7 +269,8 @@ const usable=o=>typeof o.t==='number'&&!(o.dis&&o.dis.length);
 const IC={p:'<path d="M8 1.8C6.2 4.4 3.6 7.4 3.6 10a4.4 4.4 0 0 0 8.8 0C12.4 7.4 9.8 4.4 8 1.8z" fill="none" stroke="#ff7a6b" stroke-width="1.3" stroke-linejoin="round"/>',o:'<g fill="none" stroke="#e0b45a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"><path d="M6.5 8.1C5.2 6.2 2.6 5.9 2.4 7.6c-.2 1.5 2 2 4.1 1.2z" fill="#e0b45a" fill-opacity=".22"/><path d="M6.4 9.3c-1.4.3-2.8 1.3-2.4 2.2.4.8 1.8.2 2.6-1.1z" fill="#e0b45a" fill-opacity=".22"/><path d="M9.5 8.1c1.3-1.9 3.9-2.2 4.1-.5.2 1.5-2 2-4.1 1.2z" fill="#e0b45a" fill-opacity=".22"/><path d="M9.6 9.3c1.4.3 2.8 1.3 2.4 2.2-.4.8-1.8.2-2.6-1.1z" fill="#e0b45a" fill-opacity=".22"/><circle cx="8" cy="4.4" r="2"/><circle cx="8" cy="1.7" r=".6"/><path d="M7 7.1h2l1.3 4.3c-1.5.6-3.1.6-4.6 0z"/><path d="M7.4 11.9v1.5M8.6 11.9v1.5"/><path d="M9.6 6.9l3-3.4"/><path d="M13 1.3l.4 1 1 .4-1 .4-.4 1-.4-1-1-.4 1-.4z" fill="#e0b45a" stroke-width=".5"/></g>',l:'<path d="M8 13.6S2.2 10 2.2 6a2.9 2.9 0 0 1 5.8-.9A2.9 2.9 0 0 1 13.8 6c0 4-5.8 7.6-5.8 7.6z" stroke="#a86b45" fill="#a86b45" fill-opacity=".35" stroke-width="1.3" stroke-linejoin="round"/>'};
 const ico=(k,z)=>'<svg viewBox="0 0 16 16" width="'+z+'" height="'+z+'">'+IC[k]+'</svg>';
 const ks=o=>['p','o','l'].filter(k=>o[k]);
-const emo=o=>ks(o).map(k=>ico(k,12)).join('');
+const CAM='<svg viewBox="0 0 16 16" width="12" height="12"><path d="M2.5 5.5h2.2l1.1-1.6h4.4l1.1 1.6h2.2v7h-11z" fill="none" stroke="#5ec8c0" stroke-width="1.3" stroke-linejoin="round"/><circle cx="8" cy="9" r="2.1" fill="none" stroke="#5ec8c0" stroke-width="1.3"/></svg>';
+const emo=o=>ks(o).map(k=>ico(k,12)).join('')+(o.ph?CAM:'');
 
 function model(){
   const lut=+S.set.lut||14;
@@ -279,6 +325,7 @@ function render(){
     c+='<button class="'+cl+'" data-n="'+n+'"><b>'+d+'</b><i>'+emo(o)+'</i><span>'+(typeof o.t==='number'?o.t.toFixed(2):'')+'</span></button>'}
   const tot=lead+dim;c+='<div class="c e"></div>'.repeat((7-tot%7)%7);
   $('cal').innerHTML=c;
+  {let pc=0;for(let d=1;d<=dim;d++)pc+=(get(ms+d-1).ph||0);$('gcount').textContent=pc?pc+' 張 ›':'›'}
   // tips
   $('tips').innerHTML=tips(M,tp);
   // settings
@@ -327,35 +374,57 @@ let cur=null,draft=null;
 const open=html=>{$('sw').innerHTML=html;$('mask').style.display='block';$('sheet').style.display='block';$('sheet').scrollTop=0;document.body.style.overflow='hidden'};
 const close=()=>{$('mask').style.display='none';$('sheet').style.display='none';document.body.style.overflow='';cur=null};
 function seg(name,arr,val){return '<div class="sg" style="grid-template-columns:repeat('+arr.length+',minmax(0,1fr))">'+arr.map((a,i)=>'<button data-seg="'+name+'" data-i="'+i+'" class="'+((val||0)===i?'on':'')+'">'+a+'</button>').join('')+'</div>'}
-function edit(n){
-  cur=n;draft=JSON.parse(JSON.stringify(get(n)));draft.dis=draft.dis||[];
+function edit(n,ro){
+  cur=n;draft=JSON.parse(JSON.stringify(get(n)));draft.dis=draft.dis||[];photos=[];delP=[];newP=[];
   const M=window._M||model(),ph=phaseOf(n,M);
   const sub=ph&&M.starts.length?'週期第 '+(n-ph.c.s+1)+' 天・'+PN[ph.p]:'';
-  open('<div class="sh"><div><b>'+md(n)+' '+wd(n)+'</b><small>'+sub+'</small></div><button data-a="x" aria-label="關閉">✕</button></div>'+
+  open('<div class="'+(ro?'ro':'')+'" id="ed"><div class="sh"><div><b>'+md(n)+' '+wd(n)+(ro?'<span class="vtag">查看</span>':'')+'</b><small>'+sub+'</small></div><div class="acts">'+(ro?'<button class="pen" data-a="ed" aria-label="編輯"><svg viewBox="0 0 16 16" width="20" height="20"><path d="M3 13l.6-2.6 7.2-7.2 2 2-7.2 7.2zM9.8 4.2l2 2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></button>':'')+'<button data-a="x" aria-label="關閉">✕</button></div></div>'+
   '<div class="f"><small>基礎體溫 ℃</small><div class="tp"><button data-a="m">−</button><input id="et" type="number" inputmode="decimal" step="0.01" min="35" max="38.5" placeholder="尚未記錄" value="'+(typeof draft.t==='number'?draft.t.toFixed(2):'')+'"><button data-a="p">＋</button></div></div>'+
   '<div class="f"><small>標記</small><div class="mk">'+[['p','經期第一天'],['o','排卵'],['l','愛']].map(a=>'<button data-mk="'+a[0]+'" aria-label="'+a[1]+'" class="'+(draft[a[0]]?'on':'')+'"><span>'+ico(a[0],24)+'</span></button>').join('')+'</div></div>'+
   '<div class="f"><small>經血量</small>'+seg('flow',FLOW,draft.flow)+'</div>'+
   '<div class="f"><small>分泌物（蛋清狀＝接近排卵）</small>'+seg('cm',CM,draft.cm)+'</div>'+
-  '<div class="f"><small>排卵試紙</small>'+seg('lh',LH,draft.lh)+'</div>'+
+  '<div class="f"><small>排卵試紙</small>'+seg('lh',LH,draft.lh)+'<div class="lt"><label for="elt">測試時間</label><input id="elt" type="time" value="'+esc(draft.lt||'')+'"></div>'+
+  '<div class="ps" id="eps"></div></div>'+
   '<div class="f"><small>干擾因素（勾選後不列入排卵推算）</small><div class="ch">'+DIS.map(a=>'<button data-ch="'+a+'" class="'+(draft.dis.includes(a)?'on':'')+'">'+a+'</button>').join('')+'</div></div>'+
   '<div class="f"><small>備註（症狀、用藥、心情）</small><textarea id="en">'+esc(draft.note||'')+'</textarea></div>'+
-  '<div class="two"><button class="bt" data-a="clr">清除這天</button><button class="bt p" data-a="sv">儲存</button></div>');
+  (ro?'':'<div class="two"><button class="bt" data-a="clr">清除這天</button><button class="bt p" data-a="sv">儲存</button></div>')+'</div>');
+  drawPs();
+  if(get(n).ph)PHOTOS.where('day','==',nk(n)).get().then(q=>{if(cur!==n)return;photos=q.docs.map(d=>Object.assign({id:d.id},d.data())).sort(byT);drawPs()}).catch(()=>toast('照片讀取失敗'));
 }
+const img=d=>typeof d==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(d)?d:'';
+const byT=(a,b)=>(a.day+(a.time||'')+(a.at||0))<(b.day+(b.time||'')+(b.at||0))?-1:1;
+let photos=[],delP=[],newP=[];
+function drawPs(){const el=$('eps');if(!el)return;
+  const list=photos.filter(p=>!delP.includes(p.id)).map(p=>'<button class="pt" data-pv="'+esc(p.id)+'"><img src="'+img(p.data)+'" alt=""><small>'+esc(p.time||'')+'</small><span class="pdel" data-pd="'+esc(p.id)+'">✕</span></button>').join('')+
+    newP.map((p,i)=>'<button class="pt" data-pv="new'+i+'"><img src="'+img(p.data)+'" alt=""><small>新增</small><span class="pdel" data-pn="'+i+'">✕</span></button>').join('');
+  el.innerHTML=list+'<button class="padd" data-a="padd"><b>＋</b>試紙照片</button>';
+  if($('ed').classList.contains('ro')&&!list)el.innerHTML='';}
+function shrink(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const M=1200,r=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.round(im.naturalWidth*r),h=Math.round(im.naturalHeight*r),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);URL.revokeObjectURL(u);let q=.8,d=c.toDataURL('image/jpeg',q);while(d.length>700000&&q>.4){q-=.1;d=c.toDataURL('image/jpeg',q)}res(d)};im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u})}
+$('pfile').addEventListener('change',async e=>{const fs=[...e.target.files];e.target.value='';for(const f of fs){try{newP.push({data:await shrink(f)})}catch(x){toast('照片讀取失敗')}}drawPs()});
 $('sheet').addEventListener('click',e=>{
+  const pd=e.target.closest('[data-pd],[data-pn]');
+  if(pd){if(pd.dataset.pd)delP.push(pd.dataset.pd);else newP.splice(+pd.dataset.pn,1);drawPs();return}
   const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.pv){const all=photos.filter(p=>!delP.includes(p.id));if(b.dataset.pv.startsWith('new'))return;const d=new Date(cur*864e5);gallery(d.getUTCFullYear(),d.getUTCMonth(),b.dataset.pv);return}
+  if(b.dataset.a==='padd'){$('pfile').click();return}
+  if(b.dataset.a==='ed'){const keep=cur;edit(keep,false);return}
   if(b.dataset.mk){const k=b.dataset.mk;draft[k]=draft[k]?0:1;b.classList.toggle('on',!!draft[k]);return}
   if(b.dataset.seg){const k=b.dataset.seg,i=+b.dataset.i;draft[k]=i;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));return}
   if(b.dataset.ch){const a=b.dataset.ch,i=draft.dis.indexOf(a);if(i<0)draft.dis.push(a);else draft.dis.splice(i,1);b.classList.toggle('on',i<0);return}
   const a=b.dataset.a;
   if(a==='x')close();
   if(a==='m'||a==='p'){const el=$('et');let v=parseFloat(el.value);if(isNaN(v))v=36.5;else v+=a==='p'?0.01:-0.01;el.value=v.toFixed(2)}
-  if(a==='clr'){saveDay(nk(cur),null);close();render();toast('已清除')}
+  if(a==='clr'){const k=nk(cur);if(get(cur).ph)PHOTOS.where('day','==',k).get().then(q=>q.docs.forEach(d=>d.ref.delete()));saveDay(k,null);close();render();toast('已清除')}
   if(a==='sv'){const v=parseFloat($('et').value);
     if($('et').value!==''&&(isNaN(v)||v<35||v>38.5)){toast('體溫請輸入 35.00–38.50');return}
     if(!isNaN(v))draft.t=Math.round(v*100)/100;else delete draft.t;
-    draft.note=$('en').value.trim();
-    const o={};['t','p','o','l','flow','cm','lh','note'].forEach(k=>{if(draft[k])o[k]=draft[k]});if(draft.dis.length)o.dis=draft.dis;
-    saveDay(nk(cur),Object.keys(o).length?o:null);toast('已儲存');close();render()}
+    draft.note=$('en').value.trim();draft.lt=$('elt').value||'';
+    const k=nk(cur),keepN=photos.filter(p=>!delP.includes(p.id)).length+newP.length;draft.ph=keepN||0;
+    delP.forEach(id=>PHOTOS.doc(id).delete().catch(()=>{}));
+    newP.forEach((p,i)=>PHOTOS.doc('photo_'+k+'_'+Date.now()+'_'+i).set({type:'photo',day:k,month:k.slice(0,7),time:draft.lt||'',lh:draft.lh||0,data:p.data,at:Date.now(),by:uid}).catch(()=>toast('照片儲存失敗')));
+    if(draft.lt)photos.filter(p=>!delP.includes(p.id)&&p.time!==draft.lt).forEach(p=>PHOTOS.doc(p.id).set({time:draft.lt,lh:draft.lh||0},{merge:true}).catch(()=>{}));
+    const o={};['t','p','o','l','flow','cm','lh','note','lt','ph'].forEach(x=>{if(draft[x])o[x]=draft[x]});if(draft.dis.length)o.dis=draft.dis;
+    saveDay(k,Object.keys(o).length?o:null);toast('已儲存');close();render()}
   if(a==='cp'){const t=$('bk').value;try{navigator.clipboard.writeText(t).then(()=>toast('已複製'),()=>{$('bk').select();toast('請長按全選後複製')})}catch(x){$('bk').select();toast('請長按全選後複製')}}
   if(a==='imp'){let o;try{o=JSON.parse($('bk').value);if(!o||typeof o.days!=='object')throw 0}catch(x){toast('格式不正確');return}
     const ks=Object.keys(o.days).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)&&!S.days[k]);let b=db.batch(),n=0;const ps=[];
@@ -363,7 +432,32 @@ $('sheet').addEventListener('click',e=>{
     Promise.all(ps).then(()=>toast('已匯入 '+ks.length+' 天（已有紀錄的日期不覆蓋）'),()=>toast('匯入失敗'));close()}
 });
 $('mask').onclick=close;
-$('cal').addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(b)edit(+b.dataset.n)});
+$('cal').addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(b){const n=+b.dataset.n;edit(n,n<TODAY)}});
+// ===== 試紙照片瀏覽 =====
+let gy,gm,gList=[];
+function gallery(y,m,focusId){gy=y;gm=m;const g=$('gal');g.style.display='flex';document.body.style.overflow='hidden';
+  g.innerHTML='<div class="gh"><div class="mn"><button data-g="prev" aria-label="上個月">‹</button><h1>'+y+' 年 '+(m+1)+' 月・試紙</h1><button data-g="next" aria-label="下個月">›</button></div><button class="x" data-g="x" aria-label="關閉">✕</button></div><div class="empty">讀取中…</div>';
+  const key=y+'-'+pad(m+1);
+  PHOTOS.where('month','==',key).get().then(q=>{if(gy!==y||gm!==m)return;gList=q.docs.map(d=>Object.assign({id:d.id},d.data())).sort(byT);drawGal(focusId)}).catch(()=>{g.querySelector('.empty').textContent='讀取失敗，請檢查網路'})}
+function drawGal(focusId){const g=$('gal');const head=g.querySelector('.gh').outerHTML;
+  if(!gList.length){g.innerHTML=head+'<div class="empty">這個月沒有試紙照片</div>';return}
+  const M=window._M||model();
+  g.innerHTML=head+'<div class="gs" id="gs">'+gList.map(p=>{const n=kn(p.day),ph=phaseOf(n,M);return '<div class="sl"><div class="im"><img src="'+img(p.data)+'" alt=""></div><div class="cap"><div><b>'+md(n)+' '+wd(n)+'</b>'+(p.time?'　'+esc(p.time):'')+'</div><span>'+LH[p.lh||0]+(ph&&M.starts.length?'<br>週期第 '+(n-ph.c.s+1)+' 天':'')+'</span></div></div>'}).join('')+'</div>'+
+  '<div class="gn"><button class="ar" data-g="l" aria-label="上一張">‹</button><div class="cnt" id="gc"></div><button class="ar" data-g="r" aria-label="下一張">›</button></div>'+
+  '<div class="gt" id="gt">'+gList.map((p,i)=>'<button data-gi="'+i+'"><img src="'+img(p.data)+'" alt=""><small>'+md(kn(p.day))+'</small></button>').join('')+'</div>';
+  const gs=$('gs');let i=Math.max(0,gList.findIndex(p=>p.id===focusId));
+  requestAnimationFrame(()=>{gs.scrollLeft=i*gs.clientWidth;mark(i)});
+  gs.addEventListener('scroll',()=>{const k=Math.round(gs.scrollLeft/gs.clientWidth);if(k!==gIdx)mark(k)},{passive:true})}
+let gIdx=-1;
+function mark(i){gIdx=i;$('gc').textContent=(i+1)+' / '+gList.length;const t=$('gt');t.querySelectorAll('button').forEach((b,k)=>b.classList.toggle('on',k===i));const b=t.children[i];if(b)b.scrollIntoView({block:'nearest',inline:'center'})}
+function goG(i){const gs=$('gs');if(!gs)return;i=Math.max(0,Math.min(gList.length-1,i));gs.scrollTo({left:i*gs.clientWidth,behavior:'smooth'})}
+$('gal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.g;
+  if(a==='x'){$('gal').style.display='none';if($('sheet').style.display!=='block')document.body.style.overflow='';return}
+  if(a==='prev'||a==='next'){let y=gy,m=gm+(a==='next'?1:-1);if(m<0){m=11;y--}if(m>11){m=0;y++}gallery(y,m);return}
+  if(a==='l')goG(gIdx-1);if(a==='r')goG(gIdx+1);
+  if(b.dataset.gi)goG(+b.dataset.gi)});
+document.addEventListener('keydown',e=>{if($('gal').style.display!=='flex')return;if(e.key==='ArrowLeft')goG(gIdx-1);if(e.key==='ArrowRight')goG(gIdx+1);if(e.key==='Escape')$('gal').querySelector('[data-g=x]').click()});
+$('gopen').onclick=()=>gallery(vy,vm);
 $('qd').onclick=()=>edit(TODAY);
 $('qs').onclick=()=>{const v=parseFloat($('qt').value);if(isNaN(v)||v<35||v>38.5){toast('體溫請輸入 35.00–38.50');return}
   const o=Object.assign({},S.days[nk(TODAY)]||{});o.t=Math.round(v*100)/100;saveDay(nk(TODAY),o);toast('已儲存 '+o.t.toFixed(2)+' ℃');render()};
@@ -374,7 +468,7 @@ $('sl').onchange=e=>{const v=+e.target.value;if(v>=9&&v<=17){S.set.lut=v;saveSet
 $('ex').onclick=()=>open('<div class="sh"><div><b>匯出備份</b><small>複製後貼到記事本或傳給自己保存</small></div><button data-a="x">✕</button></div><div class="f"><textarea id="bk" style="min-height:200px;font-size:12px" readonly>'+esc(JSON.stringify(S))+'</textarea></div><div class="two"><button class="bt" data-a="x">關閉</button><button class="bt p" data-a="cp">複製</button></div>');
 $('im').onclick=()=>open('<div class="sh"><div><b>匯入備份</b><small>貼上從舊網頁匯出的內容；已有紀錄的日期不會被覆蓋</small></div><button data-a="x">✕</button></div><div class="f"><textarea id="bk" style="min-height:200px;font-size:12px" placeholder="貼上備份內容"></textarea></div><div class="two"><button class="bt" data-a="x">取消</button><button class="bt p" data-a="imp">匯入</button></div>');
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',1800)}
-const VER='2026112702';
+const VER='2026122101';
 const chkVer=()=>{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j.v&&j.v!==VER){let n=0;try{n=+sessionStorage.getItem('vr')||0;sessionStorage.setItem('vr',n+1)}catch(e){}if(n<2)location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})};
 chkVer();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chkVer()});
 const showLogin=m=>{$('lmsg').textContent=m;$('login').style.display='flex'};

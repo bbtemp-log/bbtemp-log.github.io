@@ -96,12 +96,17 @@ details li::before{content:"";position:absolute;left:0;top:12px;width:4px;height
 .lt{display:grid;grid-template-columns:96px minmax(0,1fr);height:44px;border:1px solid var(--rule2);border-top:0}
 .lt label{display:flex;align-items:center;padding:0 12px;font-size:14px;color:var(--sub);border-right:1px solid var(--rule2)}
 .lt input{font-size:16px;padding:0 12px;width:100%;height:100%}
-.ps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
-.pt{position:relative;aspect-ratio:3/4;background:#0e1013;border:1px solid var(--rule2);overflow:hidden;padding:0}
+.ps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.pt{position:relative;background:#0e1013;border:1px solid var(--rule2);overflow:hidden;display:flex;flex-direction:column}
+.pt .pv{display:block;width:100%;aspect-ratio:3/4;padding:0}
+.pt .ptm{display:block;width:100%;height:40px;border-top:1px solid var(--rule2);font-size:16px;text-align:center;background:#1a1f26;color:var(--fg)}
+.pt .ptm:invalid,.pt .ptm[value=""]{color:var(--sub)}
+.pt .tag{position:absolute;left:0;top:0;font-size:12px;line-height:18px;padding:0 4px;background:var(--acc);color:var(--bg)}
+.ro .pt .ptm{pointer-events:none;background:none}
 .pt img{width:100%;height:100%;object-fit:cover;display:block}
 .pt small{position:absolute;left:0;right:0;bottom:0;font-size:12px;background:rgba(0,0,0,.6);text-align:center;line-height:18px}
 .pdel{position:absolute;right:0;top:0;width:28px;height:28px;background:rgba(0,0,0,.65);color:#fff;font-size:14px}
-.padd{aspect-ratio:3/4;border:1px dashed var(--rule2);color:var(--acc);font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.padd{aspect-ratio:3/4.6;border:1px dashed var(--rule2);color:var(--acc);font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 .padd b{font-size:20px;line-height:1}
 .prow{display:flex;justify-content:space-between;align-items:center;height:44px;width:100%;border:1px solid var(--rule2);padding:0 12px;margin-top:12px;font-size:14px}
 .prow span{color:var(--sub);font-size:12px}
@@ -225,7 +230,7 @@ textarea{width:100%;min-height:72px;border:1px solid var(--rule2);padding:8px;fo
     <div class="st"><label>平均週期</label><output id="sa"></output></div>
     <div class="two"><button class="bt" id="ex">匯出備份</button><button class="bt" id="im">匯入舊紀錄</button></div>
   </div>
-  <div class="foot">版本 2026122101｜資料存在雲端，兩人手機即時同步；沒有網路時也能記錄，連線後自動上傳。推算僅供參考，不能取代醫療判斷。</div>
+  <div class="foot">版本 2026122201｜資料存在雲端，兩人手機即時同步；沒有網路時也能記錄，連線後自動上傳。推算僅供參考，不能取代醫療判斷。</div>
   <div class="who"><span id="me"></span><button id="lgout">登出</button></div>
 </div>
 <div id="mask"></div>
@@ -375,7 +380,7 @@ const open=html=>{$('sw').innerHTML=html;$('mask').style.display='block';$('shee
 const close=()=>{$('mask').style.display='none';$('sheet').style.display='none';document.body.style.overflow='';cur=null};
 function seg(name,arr,val){return '<div class="sg" style="grid-template-columns:repeat('+arr.length+',minmax(0,1fr))">'+arr.map((a,i)=>'<button data-seg="'+name+'" data-i="'+i+'" class="'+((val||0)===i?'on':'')+'">'+a+'</button>').join('')+'</div>'}
 function edit(n,ro){
-  cur=n;draft=JSON.parse(JSON.stringify(get(n)));draft.dis=draft.dis||[];photos=[];delP=[];newP=[];
+  cur=n;draft=JSON.parse(JSON.stringify(get(n)));draft.dis=draft.dis||[];photos=[];delP=[];newP=[];editT={};
   const M=window._M||model(),ph=phaseOf(n,M);
   const sub=ph&&M.starts.length?'週期第 '+(n-ph.c.s+1)+' 天・'+PN[ph.p]:'';
   open('<div class="'+(ro?'ro':'')+'" id="ed"><div class="sh"><div><b>'+md(n)+' '+wd(n)+(ro?'<span class="vtag">查看</span>':'')+'</b><small>'+sub+'</small></div><div class="acts">'+(ro?'<button class="pen" data-a="ed" aria-label="編輯"><svg viewBox="0 0 16 16" width="20" height="20"><path d="M3 13l.6-2.6 7.2-7.2 2 2-7.2 7.2zM9.8 4.2l2 2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></button>':'')+'<button data-a="x" aria-label="關閉">✕</button></div></div>'+
@@ -383,7 +388,7 @@ function edit(n,ro){
   '<div class="f"><small>標記</small><div class="mk">'+[['p','經期第一天'],['o','排卵'],['l','愛']].map(a=>'<button data-mk="'+a[0]+'" aria-label="'+a[1]+'" class="'+(draft[a[0]]?'on':'')+'"><span>'+ico(a[0],24)+'</span></button>').join('')+'</div></div>'+
   '<div class="f"><small>經血量</small>'+seg('flow',FLOW,draft.flow)+'</div>'+
   '<div class="f"><small>分泌物（蛋清狀＝接近排卵）</small>'+seg('cm',CM,draft.cm)+'</div>'+
-  '<div class="f"><small>排卵試紙</small>'+seg('lh',LH,draft.lh)+'<div class="lt"><label for="elt">測試時間</label><input id="elt" type="time" value="'+esc(draft.lt||'')+'"></div>'+
+  '<div class="f"><small>排卵試紙</small>'+seg('lh',LH,draft.lh)+'<small style="margin-top:12px">試紙照片（每張照片下方可各別填測試時間）</small>'+
   '<div class="ps" id="eps"></div></div>'+
   '<div class="f"><small>干擾因素（勾選後不列入排卵推算）</small><div class="ch">'+DIS.map(a=>'<button data-ch="'+a+'" class="'+(draft.dis.includes(a)?'on':'')+'">'+a+'</button>').join('')+'</div></div>'+
   '<div class="f"><small>備註（症狀、用藥、心情）</small><textarea id="en">'+esc(draft.note||'')+'</textarea></div>'+
@@ -393,14 +398,17 @@ function edit(n,ro){
 }
 const img=d=>typeof d==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(d)?d:'';
 const byT=(a,b)=>(a.day+(a.time||'')+(a.at||0))<(b.day+(b.time||'')+(b.at||0))?-1:1;
-let photos=[],delP=[],newP=[];
+let photos=[],delP=[],newP=[],editT={};
+const hm=ms=>{const d=new Date(ms);return pad(d.getHours())+':'+pad(d.getMinutes())};
 function drawPs(){const el=$('eps');if(!el)return;
-  const list=photos.filter(p=>!delP.includes(p.id)).map(p=>'<button class="pt" data-pv="'+esc(p.id)+'"><img src="'+img(p.data)+'" alt=""><small>'+esc(p.time||'')+'</small><span class="pdel" data-pd="'+esc(p.id)+'">✕</span></button>').join('')+
-    newP.map((p,i)=>'<button class="pt" data-pv="new'+i+'"><img src="'+img(p.data)+'" alt=""><small>新增</small><span class="pdel" data-pn="'+i+'">✕</span></button>').join('');
+  const tv=t=>esc(/^\d{2}:\d{2}$/.test(t||'')?t:'');
+  const list=photos.filter(p=>!delP.includes(p.id)).map(p=>'<div class="pt"><button class="pv" data-pv="'+esc(p.id)+'"><img src="'+img(p.data)+'" alt=""></button><input class="ptm" type="time" aria-label="測試時間" data-pt="'+esc(p.id)+'" value="'+tv(p.id in editT?editT[p.id]:(p.time||draft.lt))+'"><span class="pdel" data-pd="'+esc(p.id)+'">✕</span></div>').join('')+
+    newP.map((p,i)=>'<div class="pt"><button class="pv" data-pv="new'+i+'"><img src="'+img(p.data)+'" alt=""></button><span class="tag">新增</span><input class="ptm" type="time" aria-label="測試時間" data-pnt="'+i+'" value="'+tv(p.time)+'"><span class="pdel" data-pn="'+i+'">✕</span></div>').join('');
   el.innerHTML=list+'<button class="padd" data-a="padd"><b>＋</b>試紙照片</button>';
   if($('ed').classList.contains('ro')&&!list)el.innerHTML='';}
 function shrink(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const M=1200,r=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.round(im.naturalWidth*r),h=Math.round(im.naturalHeight*r),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);URL.revokeObjectURL(u);let q=.8,d=c.toDataURL('image/jpeg',q);while(d.length>700000&&q>.4){q-=.1;d=c.toDataURL('image/jpeg',q)}res(d)};im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u})}
-$('pfile').addEventListener('change',async e=>{const fs=[...e.target.files];e.target.value='';for(const f of fs){try{newP.push({data:await shrink(f)})}catch(x){toast('照片讀取失敗')}}drawPs()});
+$('sheet').addEventListener('input',e=>{const t=e.target;if(t.dataset.pt)editT[t.dataset.pt]=t.value;if(t.dataset.pnt!=null&&newP[+t.dataset.pnt])newP[+t.dataset.pnt].time=t.value});
+$('pfile').addEventListener('change',async e=>{const fs=[...e.target.files];e.target.value='';for(const f of fs){try{newP.push({data:await shrink(f),time:hm(f.lastModified||Date.now())})}catch(x){toast('照片讀取失敗')}}drawPs()});
 $('sheet').addEventListener('click',e=>{
   const pd=e.target.closest('[data-pd],[data-pn]');
   if(pd){if(pd.dataset.pd)delP.push(pd.dataset.pd);else newP.splice(+pd.dataset.pn,1);drawPs();return}
@@ -418,11 +426,11 @@ $('sheet').addEventListener('click',e=>{
   if(a==='sv'){const v=parseFloat($('et').value);
     if($('et').value!==''&&(isNaN(v)||v<35||v>38.5)){toast('體溫請輸入 35.00–38.50');return}
     if(!isNaN(v))draft.t=Math.round(v*100)/100;else delete draft.t;
-    draft.note=$('en').value.trim();draft.lt=$('elt').value||'';
+    draft.note=$('en').value.trim();const oldLt=draft.lt||'';delete draft.lt;
     const k=nk(cur),keepN=photos.filter(p=>!delP.includes(p.id)).length+newP.length;draft.ph=keepN||0;
     delP.forEach(id=>PHOTOS.doc(id).delete().catch(()=>{}));
-    newP.forEach((p,i)=>PHOTOS.doc('photo_'+k+'_'+Date.now()+'_'+i).set({type:'photo',day:k,month:k.slice(0,7),time:draft.lt||'',lh:draft.lh||0,data:p.data,at:Date.now(),by:uid}).catch(()=>toast('照片儲存失敗')));
-    if(draft.lt)photos.filter(p=>!delP.includes(p.id)&&p.time!==draft.lt).forEach(p=>PHOTOS.doc(p.id).set({time:draft.lt,lh:draft.lh||0},{merge:true}).catch(()=>{}));
+    newP.forEach((p,i)=>PHOTOS.doc('photo_'+k+'_'+Date.now()+'_'+i).set({type:'photo',day:k,month:k.slice(0,7),time:p.time||'',lh:draft.lh||0,data:p.data,at:Date.now(),by:uid}).catch(()=>toast('照片儲存失敗')));
+    photos.filter(p=>!delP.includes(p.id)).forEach(p=>{const t=p.id in editT?editT[p.id]:(p.time||oldLt),u={};if(t!==(p.time||''))u.time=t;if((p.lh||0)!==(draft.lh||0))u.lh=draft.lh||0;if(Object.keys(u).length)PHOTOS.doc(p.id).set(u,{merge:true}).catch(()=>{})});
     const o={};['t','p','o','l','flow','cm','lh','note','lt','ph'].forEach(x=>{if(draft[x])o[x]=draft[x]});if(draft.dis.length)o.dis=draft.dis;
     saveDay(k,Object.keys(o).length?o:null);toast('已儲存');close();render()}
   if(a==='cp'){const t=$('bk').value;try{navigator.clipboard.writeText(t).then(()=>toast('已複製'),()=>{$('bk').select();toast('請長按全選後複製')})}catch(x){$('bk').select();toast('請長按全選後複製')}}
@@ -468,7 +476,7 @@ $('sl').onchange=e=>{const v=+e.target.value;if(v>=9&&v<=17){S.set.lut=v;saveSet
 $('ex').onclick=()=>open('<div class="sh"><div><b>匯出備份</b><small>複製後貼到記事本或傳給自己保存</small></div><button data-a="x">✕</button></div><div class="f"><textarea id="bk" style="min-height:200px;font-size:12px" readonly>'+esc(JSON.stringify(S))+'</textarea></div><div class="two"><button class="bt" data-a="x">關閉</button><button class="bt p" data-a="cp">複製</button></div>');
 $('im').onclick=()=>open('<div class="sh"><div><b>匯入備份</b><small>貼上從舊網頁匯出的內容；已有紀錄的日期不會被覆蓋</small></div><button data-a="x">✕</button></div><div class="f"><textarea id="bk" style="min-height:200px;font-size:12px" placeholder="貼上備份內容"></textarea></div><div class="two"><button class="bt" data-a="x">取消</button><button class="bt p" data-a="imp">匯入</button></div>');
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',1800)}
-const VER='2026122101';
+const VER='2026122201';
 const chkVer=()=>{fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j.v&&j.v!==VER){let n=0;try{n=+sessionStorage.getItem('vr')||0;sessionStorage.setItem('vr',n+1)}catch(e){}if(n<2)location.replace(location.pathname+'?v='+j.v)}}).catch(()=>{})};
 chkVer();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chkVer()});
 const showLogin=m=>{$('lmsg').textContent=m;$('login').style.display='flex'};
